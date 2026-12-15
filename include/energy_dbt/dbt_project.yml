@@ -1,0 +1,25 @@
+name: energy_dbt
+version: "1.0.0"
+config-version: 2
+profile: energy_dbt
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+models:
+  energy_dbt:
+    silver:
+      +schema: silver
+      +materialized: view
+    gold:
+      +schema: gold
+      +materialized: table
+
+seeds:
+  energy_dbt:
+    +schema: ref
+
+flags:
+  send_anonymous_usage_stats: false

@@ -1,0 +1,11 @@
+version: 2
+sources:
+  - name: bronze
+    description: "Données brutes éCO2mix (RTE / ODRÉ), chargées par ingestion/fetch_eco2mix.py"
+    schema: bronze
+    tables:
+      - name: eco2mix
+        description: "Consommation, prévisions et production d'électricité en France, au pas de 15 minutes (MW)."
+        columns:
+          - name: date_heure
+            tests: [not_null]

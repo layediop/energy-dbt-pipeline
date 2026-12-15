@@ -1,0 +1,6 @@
+dbt-duckdb==1.11.1
+duckdb
+pandas
+requests
+pytest
+streamlit

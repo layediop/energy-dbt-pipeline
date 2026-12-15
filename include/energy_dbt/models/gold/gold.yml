@@ -1,0 +1,35 @@
+version: 2
+models:
+  - name: fct_energie_jour
+    description: "Indicateurs journaliers : consommation, production par filière, part renouvelable, CO2, qualité de prévision."
+    columns:
+      - name: jour
+        tests: [unique, not_null]
+      - name: consommation_mwh
+        tests: [not_null, valeur_positive]
+      - name: part_renouvelable_pct
+        tests: [not_null]
+      - name: jour_complet
+        description: "Vrai si la journée contient toutes ses mesures (sinon : journée en cours)"
+        tests: [not_null]
+  - name: fct_mix_jour_filiere
+    description: "Production journalière par filière, avec sa part dans le mix."
+    columns:
+      - name: filiere
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('filieres')
+                field: filiere
+      - name: famille
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Nucléaire', 'Renouvelable', 'Fossile']
+seeds:
+  - name: filieres
+    description: "Référentiel des filières de production et de leur famille."
+    columns:
+      - name: filiere
+        tests: [unique, not_null]

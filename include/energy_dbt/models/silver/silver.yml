@@ -1,0 +1,18 @@
+version: 2
+models:
+  - name: stg_eco2mix
+    description: "éCO2mix nettoyé : une ligne par quart d'heure, valeurs en MW."
+    columns:
+      - name: horodatage_utc
+        description: "Début du quart d'heure (UTC)"
+        tests: [unique, not_null]
+      - name: jour
+        tests: [not_null]
+      - name: consommation_mw
+        tests: [not_null, valeur_positive]
+      - name: nucleaire_mw
+        tests: [valeur_positive]
+      - name: solaire_mw
+        tests: [valeur_positive]
+      - name: taux_co2_g_kwh
+        tests: [valeur_positive]

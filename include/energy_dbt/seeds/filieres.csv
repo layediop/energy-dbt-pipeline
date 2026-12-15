@@ -1,0 +1,9 @@
+filiere,libelle,famille,renouvelable
+nucleaire,Nucléaire,Nucléaire,false
+eolien,Éolien,Renouvelable,true
+solaire,Solaire,Renouvelable,true
+hydraulique,Hydraulique,Renouvelable,true
+bioenergies,Bioénergies,Renouvelable,true
+gaz,Gaz,Fossile,false
+charbon,Charbon,Fossile,false
+fioul,Fioul,Fossile,false

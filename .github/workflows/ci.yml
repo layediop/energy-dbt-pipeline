@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  dbt-et-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer les dépendances
+        run: pip install -r requirements-dev.txt
+      - name: Ingestion (jeu de test)
+        run: python include/ingestion/fetch_eco2mix.py --from-csv tests/fixtures/eco2mix_sample_synthetique.csv
+      - name: dbt build (modèles + tests qualité)
+        working-directory: include/energy_dbt
+        run: dbt build --profiles-dir .
+      - name: Tests Python
+        run: pytest -q

@@ -1,0 +1,4 @@
+astronomer-cosmos
+duckdb
+pandas
+requests

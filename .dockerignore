@@ -1,0 +1,5 @@
+.git
+.venv
+include/data/*.duckdb*
+include/energy_dbt/target
+include/energy_dbt/logs

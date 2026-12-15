@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+include/data/*.duckdb*
+include/energy_dbt/target/
+include/energy_dbt/logs/
+include/energy_dbt/dbt_packages/
+logs/
+.env
+include/energy_dbt/.user.yml
