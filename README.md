@@ -26,7 +26,7 @@ flowchart LR
 | **Silver** | Typage, conversion en heure de Paris, suppression des doublons et des lignes sans consommation | `stg_eco2mix` (vue dbt) |
 | **Gold** | Indicateurs journaliers : consommation (MWh), pic (MW), production par filière, **part renouvelable**, **CO₂ moyen**, **erreur de la prévision J-1** | `fct_energie_jour`, `fct_mix_jour_filiere` |
 
-### Qualité des données : 21 tests dbt
+### Qualité des données : 22 tests dbt
 - tests standards : `unique`, `not_null`, `accepted_values`, `relationships` (vers le référentiel `filieres`) ;
 - test générique maison `valeur_positive` (aucune puissance négative) ;
 - tests singuliers : part renouvelable entre 0 et 100 %, somme des parts du mix = 100 %.
@@ -57,7 +57,7 @@ pip install -r requirements-dev.txt
 
 python include/ingestion/fetch_eco2mix.py --days 30   # vraies données RTE (30 derniers jours)
 cd include/energy_dbt
-dbt build --profiles-dir .                            # modèles + 21 tests
+dbt build --profiles-dir .                            # modèles + 22 tests
 cd ../..
 streamlit run dashboard/app.py                        # Energy Dashboard
 ```
